@@ -1,0 +1,561 @@
+{
+  "company": "Tallyline demo ledger",
+  "rates": {
+    "base": "USD",
+    "USD": 1,
+    "EUR": 0.9173,
+    "GBP": 0.7861
+  },
+  "customers": [
+    {
+      "id": "cus_aster",
+      "name": "Aster Freight",
+      "email": "ap@asterfreight.example"
+    },
+    {
+      "id": "cus_bramble",
+      "name": "Bramble Studio",
+      "email": "billing@bramble.example"
+    },
+    {
+      "id": "cus_corvid",
+      "name": "Corvid Labs",
+      "email": "finance@corvidlabs.example"
+    },
+    {
+      "id": "cus_dune",
+      "name": "Dune & Pine",
+      "email": "accounts@duneandpine.example"
+    },
+    {
+      "id": "cus_ember",
+      "name": "Ember Health",
+      "email": "payables@emberhealth.example"
+    }
+  ],
+  "invoices": [
+    {
+      "id": "inv_1001",
+      "customer": "cus_aster",
+      "category": "software",
+      "amount": 3492.18,
+      "currency": "EUR",
+      "issued": "2026-09-03",
+      "due": "2026-10-18",
+      "status": "paid",
+      "paidOn": "2026-09-22"
+    },
+    {
+      "id": "inv_1002",
+      "customer": "cus_corvid",
+      "category": "hardware",
+      "amount": 3416.78,
+      "currency": "GBP",
+      "issued": "2026-09-13",
+      "due": "2026-10-28",
+      "status": "disputed"
+    },
+    {
+      "id": "inv_1003",
+      "customer": "cus_corvid",
+      "category": "software",
+      "amount": 1270.46,
+      "currency": "GBP",
+      "issued": "2026-09-22",
+      "due": "2026-10-22",
+      "status": "paid",
+      "paidOn": "2026-10-17"
+    },
+    {
+      "id": "inv_1004",
+      "customer": "cus_bramble",
+      "category": "hardware",
+      "amount": 3246.52,
+      "currency": "USD",
+      "issued": "2026-09-18",
+      "due": "2026-10-02",
+      "status": "open"
+    },
+    {
+      "id": "inv_1005",
+      "customer": "cus_aster",
+      "category": "consulting",
+      "amount": 2643.47,
+      "currency": "USD",
+      "issued": "2026-10-03",
+      "due": "2026-11-02",
+      "status": "open"
+    },
+    {
+      "id": "inv_1006",
+      "customer": "cus_ember",
+      "category": "consulting",
+      "amount": 2999.05,
+      "currency": "EUR",
+      "issued": "2026-09-11",
+      "due": "2026-10-11",
+      "status": "open"
+    },
+    {
+      "id": "inv_1007",
+      "customer": "cus_ember",
+      "category": "software",
+      "amount": 618.02,
+      "currency": "EUR",
+      "issued": "2026-11-14",
+      "due": "2026-11-28",
+      "status": "paid",
+      "paidOn": "2026-11-21"
+    },
+    {
+      "id": "inv_1008",
+      "customer": "cus_ember",
+      "category": "hardware",
+      "amount": 4865.63,
+      "currency": "EUR",
+      "issued": "2026-09-12",
+      "due": "2026-10-12",
+      "status": "paid",
+      "paidOn": "2026-09-17"
+    },
+    {
+      "id": "inv_1009",
+      "customer": "cus_corvid",
+      "category": "consulting",
+      "amount": 1225.42,
+      "currency": "EUR",
+      "issued": "2026-10-29",
+      "due": "2026-12-13",
+      "status": "open"
+    },
+    {
+      "id": "inv_1010",
+      "customer": "cus_dune",
+      "category": "software",
+      "amount": 2066.7,
+      "currency": "USD",
+      "issued": "2026-10-29",
+      "due": "2026-11-28",
+      "status": "open"
+    },
+    {
+      "id": "inv_1011",
+      "customer": "cus_aster",
+      "category": "consulting",
+      "amount": 2904.15,
+      "currency": "USD",
+      "issued": "2026-09-18",
+      "due": "2026-10-02",
+      "status": "paid",
+      "paidOn": "2026-09-28"
+    },
+    {
+      "id": "inv_1012",
+      "customer": "cus_dune",
+      "category": "software",
+      "amount": 3707.54,
+      "currency": "EUR",
+      "issued": "2026-10-07",
+      "due": "2026-10-21",
+      "status": "paid",
+      "paidOn": "2026-10-20"
+    },
+    {
+      "id": "inv_1013",
+      "customer": "cus_corvid",
+      "category": "software",
+      "amount": 3481.32,
+      "currency": "GBP",
+      "issued": "2026-10-12",
+      "due": "2026-11-26",
+      "status": "open"
+    },
+    {
+      "id": "inv_1014",
+      "customer": "cus_bramble",
+      "category": "hardware",
+      "amount": 1493.77,
+      "currency": "GBP",
+      "issued": "2026-09-25",
+      "due": "2026-10-25",
+      "status": "open"
+    },
+    {
+      "id": "inv_1015",
+      "customer": "cus_aster",
+      "category": "consulting",
+      "amount": 1797.21,
+      "currency": "EUR",
+      "issued": "2026-10-30",
+      "due": "2026-12-14",
+      "status": "open"
+    },
+    {
+      "id": "inv_1016",
+      "customer": "cus_corvid",
+      "category": "software",
+      "amount": 3612.3,
+      "currency": "USD",
+      "issued": "2026-10-09",
+      "due": "2026-11-08",
+      "status": "paid",
+      "paidOn": "2026-10-15"
+    },
+    {
+      "id": "inv_1017",
+      "customer": "cus_ember",
+      "category": "support",
+      "amount": 4558.41,
+      "currency": "EUR",
+      "issued": "2026-09-18",
+      "due": "2026-10-18",
+      "status": "paid",
+      "paidOn": "2026-10-13"
+    },
+    {
+      "id": "inv_1018",
+      "customer": "cus_corvid",
+      "category": "software",
+      "amount": 2803.14,
+      "currency": "EUR",
+      "issued": "2026-09-23",
+      "due": "2026-11-07",
+      "status": "open"
+    },
+    {
+      "id": "inv_1019",
+      "customer": "cus_ember",
+      "category": "hardware",
+      "amount": 4291.31,
+      "currency": "EUR",
+      "issued": "2026-10-23",
+      "due": "2026-11-06",
+      "status": "paid",
+      "paidOn": "2026-11-02"
+    },
+    {
+      "id": "inv_1020",
+      "customer": "cus_ember",
+      "category": "support",
+      "amount": 4658.78,
+      "currency": "EUR",
+      "issued": "2026-10-26",
+      "due": "2026-12-10",
+      "status": "disputed"
+    },
+    {
+      "id": "inv_1021",
+      "customer": "cus_corvid",
+      "category": "hardware",
+      "amount": 4671.46,
+      "currency": "GBP",
+      "issued": "2026-09-10",
+      "due": "2026-10-25",
+      "status": "disputed"
+    },
+    {
+      "id": "inv_1022",
+      "customer": "cus_aster",
+      "category": "support",
+      "amount": 3414.26,
+      "currency": "GBP",
+      "issued": "2026-10-13",
+      "due": "2026-11-27",
+      "status": "open"
+    },
+    {
+      "id": "inv_1023",
+      "customer": "cus_corvid",
+      "category": "software",
+      "amount": 2138.95,
+      "currency": "EUR",
+      "issued": "2026-10-08",
+      "due": "2026-11-07",
+      "status": "paid",
+      "paidOn": "2026-10-15"
+    },
+    {
+      "id": "inv_1024",
+      "customer": "cus_aster",
+      "category": "consulting",
+      "amount": 4778,
+      "currency": "GBP",
+      "issued": "2026-10-06",
+      "due": "2026-11-20",
+      "status": "open"
+    },
+    {
+      "id": "inv_1025",
+      "customer": "cus_dune",
+      "category": "consulting",
+      "amount": 966.67,
+      "currency": "USD",
+      "issued": "2026-11-06",
+      "due": "2026-12-21",
+      "status": "open"
+    },
+    {
+      "id": "inv_1026",
+      "customer": "cus_corvid",
+      "category": "hardware",
+      "amount": 3158.74,
+      "currency": "USD",
+      "issued": "2026-10-12",
+      "due": "2026-11-11",
+      "status": "open"
+    },
+    {
+      "id": "inv_1027",
+      "customer": "cus_bramble",
+      "category": "software",
+      "amount": 3362.15,
+      "currency": "GBP",
+      "issued": "2026-09-27",
+      "due": "2026-11-11",
+      "status": "open"
+    },
+    {
+      "id": "inv_1028",
+      "customer": "cus_corvid",
+      "category": "hardware",
+      "amount": 545.79,
+      "currency": "USD",
+      "issued": "2026-09-27",
+      "due": "2026-10-27",
+      "status": "open"
+    },
+    {
+      "id": "inv_1029",
+      "customer": "cus_bramble",
+      "category": "hardware",
+      "amount": 3480.85,
+      "currency": "USD",
+      "issued": "2026-09-04",
+      "due": "2026-09-18",
+      "status": "paid",
+      "paidOn": "2026-09-06"
+    },
+    {
+      "id": "inv_1030",
+      "customer": "cus_ember",
+      "category": "support",
+      "amount": 4410.98,
+      "currency": "GBP",
+      "issued": "2026-09-18",
+      "due": "2026-10-18",
+      "status": "open"
+    },
+    {
+      "id": "inv_1031",
+      "customer": "cus_bramble",
+      "category": "software",
+      "amount": 4073.4,
+      "currency": "EUR",
+      "issued": "2026-09-27",
+      "due": "2026-10-27",
+      "status": "open"
+    },
+    {
+      "id": "inv_1032",
+      "customer": "cus_bramble",
+      "category": "support",
+      "amount": 3216.82,
+      "currency": "USD",
+      "issued": "2026-10-08",
+      "due": "2026-11-07",
+      "status": "paid",
+      "paidOn": "2026-10-23"
+    },
+    {
+      "id": "inv_1033",
+      "customer": "cus_ember",
+      "category": "consulting",
+      "amount": 2556.86,
+      "currency": "USD",
+      "issued": "2026-10-13",
+      "due": "2026-11-27",
+      "status": "paid",
+      "paidOn": "2026-10-30"
+    },
+    {
+      "id": "inv_1034",
+      "customer": "cus_corvid",
+      "category": "software",
+      "amount": 1111.66,
+      "currency": "USD",
+      "issued": "2026-09-15",
+      "due": "2026-09-29",
+      "status": "paid",
+      "paidOn": "2026-09-25"
+    },
+    {
+      "id": "inv_1035",
+      "customer": "cus_aster",
+      "category": "consulting",
+      "amount": 3692.06,
+      "currency": "USD",
+      "issued": "2026-11-15",
+      "due": "2026-12-15",
+      "status": "disputed"
+    },
+    {
+      "id": "inv_1036",
+      "customer": "cus_ember",
+      "category": "software",
+      "amount": 946.26,
+      "currency": "EUR",
+      "issued": "2026-11-08",
+      "due": "2026-12-08",
+      "status": "paid",
+      "paidOn": "2026-12-07"
+    },
+    {
+      "id": "inv_1037",
+      "customer": "cus_ember",
+      "category": "consulting",
+      "amount": 2024.93,
+      "currency": "EUR",
+      "issued": "2026-09-15",
+      "due": "2026-09-29",
+      "status": "paid",
+      "paidOn": "2026-09-17"
+    },
+    {
+      "id": "inv_1038",
+      "customer": "cus_dune",
+      "category": "software",
+      "amount": 586.82,
+      "currency": "USD",
+      "issued": "2026-10-31",
+      "due": "2026-11-30",
+      "status": "open"
+    },
+    {
+      "id": "inv_1039",
+      "customer": "cus_ember",
+      "category": "hardware",
+      "amount": 2863.88,
+      "currency": "EUR",
+      "issued": "2026-11-13",
+      "due": "2026-12-13",
+      "status": "paid",
+      "paidOn": "2026-12-11"
+    },
+    {
+      "id": "inv_1040",
+      "customer": "cus_corvid",
+      "category": "support",
+      "amount": 3941.21,
+      "currency": "GBP",
+      "issued": "2026-11-01",
+      "due": "2026-12-16",
+      "status": "paid",
+      "paidOn": "2026-12-01"
+    },
+    {
+      "id": "inv_1041",
+      "customer": "cus_aster",
+      "category": "software",
+      "amount": 3175.64,
+      "currency": "EUR",
+      "issued": "2026-11-07",
+      "due": "2026-11-21",
+      "status": "open"
+    },
+    {
+      "id": "inv_1042",
+      "customer": "cus_dune",
+      "category": "software",
+      "amount": 380.78,
+      "currency": "USD",
+      "issued": "2026-09-21",
+      "due": "2026-10-21",
+      "status": "paid",
+      "paidOn": "2026-10-07"
+    },
+    {
+      "id": "inv_1043",
+      "customer": "cus_ember",
+      "category": "consulting",
+      "amount": 2289.93,
+      "currency": "GBP",
+      "issued": "2026-10-21",
+      "due": "2026-12-05",
+      "status": "paid",
+      "paidOn": "2026-12-02"
+    },
+    {
+      "id": "inv_1044",
+      "customer": "cus_dune",
+      "category": "support",
+      "amount": 3425.8,
+      "currency": "USD",
+      "issued": "2026-10-31",
+      "due": "2026-11-30",
+      "status": "paid",
+      "paidOn": "2026-11-15"
+    },
+    {
+      "id": "inv_1045",
+      "customer": "cus_aster",
+      "category": "hardware",
+      "amount": 3553.45,
+      "currency": "EUR",
+      "issued": "2026-09-04",
+      "due": "2026-10-19",
+      "status": "disputed"
+    },
+    {
+      "id": "inv_1046",
+      "customer": "cus_aster",
+      "category": "consulting",
+      "amount": 4596.62,
+      "currency": "GBP",
+      "issued": "2026-09-01",
+      "due": "2026-10-16",
+      "status": "open"
+    },
+    {
+      "id": "inv_1047",
+      "customer": "cus_ember",
+      "category": "consulting",
+      "amount": 4935.84,
+      "currency": "USD",
+      "issued": "2026-09-30",
+      "due": "2026-10-14",
+      "status": "paid",
+      "paidOn": "2026-10-07"
+    },
+    {
+      "id": "inv_1048",
+      "customer": "cus_ember",
+      "category": "hardware",
+      "amount": 2913.48,
+      "currency": "USD",
+      "issued": "2026-09-05",
+      "due": "2026-10-05",
+      "status": "paid",
+      "paidOn": "2026-09-16"
+    },
+    {
+      "id": "inv_1049",
+      "customer": "cus_bramble",
+      "category": "hardware",
+      "amount": 3246.52,
+      "currency": "USD",
+      "issued": "2026-09-19",
+      "due": "2026-10-03",
+      "status": "open"
+    },
+    {
+      "id": "inv_1050",
+      "customer": "cus_aster",
+      "category": "software",
+      "amount": 3492.18,
+      "currency": "EUR",
+      "issued": "2026-09-05",
+      "due": "2026-10-20",
+      "status": "open"
+    }
+  ]
+}
