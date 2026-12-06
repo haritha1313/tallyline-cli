@@ -81,3 +81,20 @@ export function overdueInvoices(ledger, { asOf, graceDays = 0 } = {}) {
     .sort((a, b) => b.daysOverdue - a.daysOverdue)
   return { asOf, graceDays, count: invoices.length, invoices, generatedBy: GENERATED_BY }
 }
+
+/** Invoices that look like the same bill entered twice: same customer, amount, and currency, issued close together. */
+export function findDuplicates(ledger, { windowDays = 3 } = {}) {
+  const sorted = [...ledger.invoices].sort((a, b) => a.issued.localeCompare(b.issued))
+  const pairs = []
+  for (let i = 0; i < sorted.length; i++) {
+    for (let j = i + 1; j < sorted.length; j++) {
+      const a = sorted[i]
+      const b = sorted[j]
+      if (daysBetween(a.issued, b.issued) > windowDays) break
+      if (a.customer === b.customer && a.amount === b.amount && a.currency === b.currency) {
+        pairs.push({ original: a.id, duplicate: b.id, customer: a.customer, amount: a.amount, currency: a.currency, daysApart: daysBetween(a.issued, b.issued) })
+      }
+    }
+  }
+  return { windowDays, count: pairs.length, pairs, generatedBy: GENERATED_BY }
+}
