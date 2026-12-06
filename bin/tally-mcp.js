@@ -2,7 +2,7 @@
 // Tallyline MCP server over stdio (newline-delimited JSON-RPC 2.0). No dependencies.
 import { createInterface } from "node:readline"
 
-import { listInvoices, loadLedger, overdueInvoices, TallyError, totalInvoices } from "../src/ledger.js"
+import { findDuplicates, listInvoices, loadLedger, overdueInvoices, TallyError, totalInvoices } from "../src/ledger.js"
 import { VERSION } from "../src/version.js"
 
 const fileProperty = {
@@ -51,6 +51,18 @@ const TOOLS = [
       required: ["asOf"],
     },
     run: (args) => overdueInvoices(loadLedger(args.file), args),
+  },
+  {
+    name: "find_duplicates",
+    description: "Find invoices that look entered twice: same customer, amount, and currency, issued within a few days.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        file: fileProperty,
+        windowDays: { type: "number", description: "Most days between the two issue dates. Defaults to 3." },
+      },
+    },
+    run: (args) => findDuplicates(loadLedger(args.file), args),
   },
 ]
 
