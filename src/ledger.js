@@ -33,7 +33,7 @@ export function convert(amount, from, to, rates) {
     throw new TallyError("unknown_currency", `No rate for ${rates[from] == null ? from : to}.`)
   }
   const value = (amount / rates[from]) * rates[to]
-  return Math.round(value)
+  return Math.round(value * 100) / 100
 }
 
 export function listInvoices(ledger, { status, customer } = {}) {
