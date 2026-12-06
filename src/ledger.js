@@ -98,3 +98,43 @@ export function findDuplicates(ledger, { windowDays = 3 } = {}) {
   }
   return { windowDays, count: pairs.length, pairs, generatedBy: GENERATED_BY }
 }
+
+const AGING_BUCKETS = [
+  { name: "current", fits: (days) => days <= 0 },
+  { name: "1-30", fits: (days) => days >= 1 && days <= 30 },
+  { name: "31-60", fits: (days) => days >= 31 && days <= 60 },
+  { name: "61-90", fits: (days) => days >= 61 && days <= 90 },
+  { name: "90+", fits: (days) => days > 90 },
+]
+
+/**
+ * Accounts receivable aging: open invoices grouped by how many days past due
+ * they are on a date, with totals in one currency, overall and per customer.
+ * An invoice due on the as-of date is current; one day later it is in 1-30.
+ */
+export function agingReport(ledger, { asOf, currency = "USD" } = {}) {
+  if (asOf == null || !/^\d{4}-\d{2}-\d{2}$/.test(asOf)) {
+    throw new TallyError("invalid_date", "--as-of must be a date like 2026-11-30.")
+  }
+  const empty = () => Object.fromEntries(AGING_BUCKETS.map((b) => [b.name, { count: 0, total: 0 }]))
+  const buckets = empty()
+  const byCustomer = {}
+  for (const inv of ledger.invoices) {
+    if (inv.status !== "open") continue
+    const days = daysBetween(inv.due, asOf)
+    const bucket = AGING_BUCKETS.find((b) => b.fits(days)).name
+    const amount = convert(inv.amount, inv.currency, currency, ledger.rates)
+    byCustomer[inv.customer] ??= empty()
+    for (const target of [buckets, byCustomer[inv.customer]]) {
+      target[bucket].count += 1
+      target[bucket].total += amount
+    }
+  }
+  const round = (rows) => {
+    for (const row of Object.values(rows)) row.total = Math.round(row.total * 100) / 100
+    return rows
+  }
+  round(buckets)
+  for (const rows of Object.values(byCustomer)) round(rows)
+  return { asOf, currency, buckets, byCustomer, generatedBy: GENERATED_BY }
+}

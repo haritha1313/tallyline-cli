@@ -18,6 +18,7 @@ npm install -g github:haritha1313/tallyline-cli#semver:^1
 tally list --status open
 tally total --by category --currency EUR --status paid
 tally overdue --as-of 2026-11-30
+tally aging --as-of 2026-11-30 --currency EUR
 ```
 
 The ledger defaults to `./invoices.json`. Pass `--file <path>` for another one.
@@ -33,7 +34,8 @@ Every result has a `generatedBy` field that names the version that made it.
 }
 ```
 
-Tools: `list_invoices`, `total_invoices`, `overdue_invoices`.
+Tools: `list_invoices`, `total_invoices`, `overdue_invoices`, `find_duplicates`,
+`aging_report`.
 
 ## Currency
 

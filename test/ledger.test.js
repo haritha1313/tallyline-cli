@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import { fileURLToPath } from "node:url"
 
-import { listInvoices, loadLedger, overdueInvoices, totalInvoices } from "../src/ledger.js"
+import { agingReport, listInvoices, loadLedger, overdueInvoices, totalInvoices } from "../src/ledger.js"
 
 const ledger = loadLedger(fileURLToPath(new URL("../examples/invoices.json", import.meta.url)))
 
@@ -26,4 +26,18 @@ test("overdue invoices are open and sorted", () => {
 
 test("results name the version", () => {
   assert.match(listInvoices(ledger).generatedBy, /^tally \d+\.\d+\.\d+/)
+})
+
+test("aging puts every open invoice in one bucket", () => {
+  const result = agingReport(ledger, { asOf: "2026-11-30", currency: "USD" })
+  const open = listInvoices(ledger, { status: "open" }).count
+  const counted = Object.values(result.buckets).reduce((sum, b) => sum + b.count, 0)
+  assert.equal(counted, open)
+})
+
+test("aging counts an invoice due on the as-of date as current", () => {
+  const one = { rates: { USD: 1 }, invoices: [{ id: "a", customer: "c", status: "open", due: "2026-11-30", amount: 10, currency: "USD" }] }
+  assert.equal(agingReport(one, { asOf: "2026-11-30" }).buckets.current.count, 1)
+  assert.equal(agingReport(one, { asOf: "2026-12-30" }).buckets["1-30"].count, 1)
+  assert.equal(agingReport(one, { asOf: "2026-12-31" }).buckets["31-60"].count, 1)
 })

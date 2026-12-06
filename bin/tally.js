@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { findDuplicates, listInvoices, loadLedger, overdueInvoices, TallyError, totalInvoices } from "../src/ledger.js"
+import { agingReport, findDuplicates, listInvoices, loadLedger, overdueInvoices, TallyError, totalInvoices } from "../src/ledger.js"
 import { VERSION } from "../src/version.js"
 
 const HELP = `tally ${VERSION}: work with a Tallyline invoices ledger. Every command prints JSON.
@@ -9,6 +9,7 @@ Usage:
   tally total    [--by category|customer|month] [--currency USD|EUR|GBP] [--status <status>] [--file <path>]
   tally overdue  --as-of <YYYY-MM-DD> [--grace-days <n>] [--file <path>]
   tally duplicates [--window-days <n>] [--file <path>]
+  tally aging    --as-of <YYYY-MM-DD> [--currency USD|EUR|GBP] [--file <path>]
   tally --version
 
 The ledger defaults to ./invoices.json.`
@@ -47,6 +48,8 @@ function run(argv) {
       })
     case "duplicates":
       return findDuplicates(ledger, { windowDays: flags["window-days"] == null ? 3 : Number(flags["window-days"]) })
+    case "aging":
+      return agingReport(ledger, { asOf: flags["as-of"], currency: flags.currency })
     default:
       throw new TallyError("usage_error", `Unknown command ${command}. Run tally --help.`)
   }

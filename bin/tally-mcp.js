@@ -2,7 +2,7 @@
 // Tallyline MCP server over stdio (newline-delimited JSON-RPC 2.0). No dependencies.
 import { createInterface } from "node:readline"
 
-import { findDuplicates, listInvoices, loadLedger, overdueInvoices, TallyError, totalInvoices } from "../src/ledger.js"
+import { agingReport, findDuplicates, listInvoices, loadLedger, overdueInvoices, TallyError, totalInvoices } from "../src/ledger.js"
 import { VERSION } from "../src/version.js"
 
 const fileProperty = {
@@ -63,6 +63,21 @@ const TOOLS = [
       },
     },
     run: (args) => findDuplicates(loadLedger(args.file), args),
+  },
+  {
+    name: "aging_report",
+    description:
+      "Accounts receivable aging: open invoices grouped into current, 1-30, 31-60, 61-90, and 90+ days past due on a date, with counts and totals in one currency, overall and per customer.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        file: fileProperty,
+        asOf: { type: "string", description: "Date like 2026-11-30." },
+        currency: { type: "string", enum: ["USD", "EUR", "GBP"] },
+      },
+      required: ["asOf"],
+    },
+    run: (args) => agingReport(loadLedger(args.file), args),
   },
 ]
 
