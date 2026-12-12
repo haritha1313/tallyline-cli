@@ -70,6 +70,9 @@ export function overdueInvoices(ledger, { asOf, graceDays = 0 } = {}) {
   if (asOf == null || !/^\d{4}-\d{2}-\d{2}$/.test(asOf)) {
     throw new TallyError("invalid_date", "--as-of must be a date like 2026-11-30.")
   }
+  if (!Number.isFinite(graceDays) || graceDays < 0) {
+    throw new TallyError("invalid_grace_days", "--grace-days must be a non-negative number.")
+  }
   const customers = new Map((ledger.customers ?? []).map((c) => [c.id, c]))
   const invoices = ledger.invoices
     .filter((inv) => inv.status === "open" && daysBetween(inv.due, asOf) > graceDays)
@@ -84,6 +87,9 @@ export function overdueInvoices(ledger, { asOf, graceDays = 0 } = {}) {
 
 /** Invoices that look like the same bill entered twice: same customer, amount, and currency, issued close together. */
 export function findDuplicates(ledger, { windowDays = 3 } = {}) {
+  if (!Number.isFinite(windowDays) || windowDays < 0) {
+    throw new TallyError("invalid_window_days", "--window-days must be a non-negative number.")
+  }
   const sorted = [...ledger.invoices].sort((a, b) => a.issued.localeCompare(b.issued))
   const pairs = []
   for (let i = 0; i < sorted.length; i++) {
