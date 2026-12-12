@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import { fileURLToPath } from "node:url"
 
-import { findDuplicates, listInvoices, loadLedger, overdueInvoices, totalInvoices } from "../src/ledger.js"
+import { customerSummary, findDuplicates, listInvoices, loadLedger, overdueInvoices, totalInvoices } from "../src/ledger.js"
 
 const ledger = loadLedger(fileURLToPath(new URL("../examples/invoices.json", import.meta.url)))
 
@@ -31,4 +31,11 @@ test("results name the version", () => {
 test("rejects negative graceDays and windowDays", () => {
   assert.throws(() => overdueInvoices(ledger, { asOf: "2026-11-30", graceDays: -1 }), { code: "invalid_grace_days" })
   assert.throws(() => findDuplicates(ledger, { windowDays: -2 }), { code: "invalid_window_days" })
+})
+
+test("summarizes invoices per customer in one currency", () => {
+  const result = customerSummary(ledger, { currency: "EUR" })
+  assert.equal(result.currency, "EUR")
+  assert.ok(result.count > 0)
+  assert.ok(result.customers.every((c) => c.totals.paid >= 0 && c.totals.open >= 0))
 })

@@ -104,3 +104,24 @@ export function findDuplicates(ledger, { windowDays = 3 } = {}) {
   }
   return { windowDays, count: pairs.length, pairs, generatedBy: GENERATED_BY }
 }
+
+/** Summarize open, paid, and disputed invoice counts and totals per customer in one currency. */
+export function customerSummary(ledger, { currency = "USD" } = {}) {
+  const names = new Map((ledger.customers ?? []).map((c) => [c.id, c]))
+  const byCustomer = new Map()
+  for (const inv of ledger.invoices) {
+    const entry = byCustomer.get(inv.customer) ?? {
+      customer: inv.customer,
+      name: names.get(inv.customer)?.name ?? inv.customer,
+      email: names.get(inv.customer)?.email ?? null,
+      counts: { paid: 0, open: 0, disputed: 0 },
+      totals: { paid: 0, open: 0, disputed: 0 },
+    }
+    const amt = convert(inv.amount, inv.currency, currency, ledger.rates)
+    entry.counts[inv.status] = (entry.counts[inv.status] ?? 0) + 1
+    entry.totals[inv.status] = Math.round(((entry.totals[inv.status] ?? 0) + amt) * 100) / 100
+    byCustomer.set(inv.customer, entry)
+  }
+  const customers = [...byCustomer.values()].sort((a, b) => a.customer.localeCompare(b.customer))
+  return { currency, count: customers.length, customers, generatedBy: GENERATED_BY }
+}

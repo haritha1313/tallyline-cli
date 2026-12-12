@@ -2,7 +2,7 @@
 // Tallyline MCP server over stdio (newline-delimited JSON-RPC 2.0). No dependencies.
 import { createInterface } from "node:readline"
 
-import { findDuplicates, listInvoices, loadLedger, overdueInvoices, TallyError, totalInvoices } from "../src/ledger.js"
+import { customerSummary, findDuplicates, listInvoices, loadLedger, overdueInvoices, TallyError, totalInvoices } from "../src/ledger.js"
 import { VERSION } from "../src/version.js"
 
 const fileProperty = {
@@ -63,6 +63,18 @@ const TOOLS = [
       },
     },
     run: (args) => findDuplicates(loadLedger(args.file), args),
+  },
+  {
+    name: "customer_summary",
+    description: "Summarize paid, open, and disputed invoice counts and totals per customer in one currency.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        file: fileProperty,
+        currency: { type: "string", enum: ["USD", "EUR", "GBP"] },
+      },
+    },
+    run: (args) => customerSummary(loadLedger(args.file), args),
   },
 ]
 
