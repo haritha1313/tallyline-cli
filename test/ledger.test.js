@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import { fileURLToPath } from "node:url"
 
-import { listInvoices, loadLedger, overdueInvoices, totalInvoices } from "../src/ledger.js"
+import { findDuplicates, listInvoices, loadLedger, overdueInvoices, totalInvoices } from "../src/ledger.js"
 
 const ledger = loadLedger(fileURLToPath(new URL("../examples/invoices.json", import.meta.url)))
 
@@ -26,4 +26,9 @@ test("overdue invoices are open and sorted", () => {
 
 test("results name the version", () => {
   assert.match(listInvoices(ledger).generatedBy, /^tally \d+\.\d+\.\d+/)
+})
+
+test("rejects negative graceDays and windowDays", () => {
+  assert.throws(() => overdueInvoices(ledger, { asOf: "2026-11-30", graceDays: -1 }), { code: "invalid_grace_days" })
+  assert.throws(() => findDuplicates(ledger, { windowDays: -2 }), { code: "invalid_window_days" })
 })

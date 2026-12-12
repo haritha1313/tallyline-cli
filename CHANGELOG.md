@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- Fix: reject negative `--grace-days` and `--window-days` values with a clear error.
+
 ## 1.2.0
 
 - New: tally duplicates and the find_duplicates MCP tool find invoices entered twice.
